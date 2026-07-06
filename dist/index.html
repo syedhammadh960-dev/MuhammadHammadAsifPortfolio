@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hammad Asif - Portfolio</title>
+    <script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.22.9/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="data:;base64,iVBORw0KGoc=">
+    <style>
+        /* Starry Background Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #1a1a2e 0%, #0f0f23 100%);
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><g opacity="0.1"><circle cx="10%" cy="10%" r="1" fill="white"/><circle cx="20%" cy="80%" r="1.5" fill="white"/><circle cx="30%" cy="30%" r="1" fill="white"/><circle cx="50%" cy="60%" r="2" fill="white"/><circle cx="70%" cy="20%" r="1.2" fill="white"/><circle cx="90%" cy="90%" r="1.5" fill="white"/></g></svg>');
+            animation: twinkle 10s infinite;
+            z-index: -1;
+        }
+
+        /* Animated Graphics - Moving Particles and Waves */
+        .background-graphics {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(100, 181, 246, 0.7);
+            /* Teal-like glow */
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.2) 0%, transparent 70%);
+            animation: wave 10s infinite linear;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translateY(-50px) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes wave {
+            0% {
+                transform: translateX(-50%) translateY(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(-20px) rotate(360deg);
+            }
+        }
+
+        /* Typing Animation for Hero */
+        .typing-text::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Fade-in Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Custom Box Gradient Border (Skills/About Boxes) */
+        .skill-category-container {
+            position: relative;
+            background: none;
+            /* Make skill category background transparent */
+            border: 1px solid transparent;
+            padding: 1.5rem;
+            /* p-6 */
+            border-radius: 1rem;
+            /* rounded-2xl */
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* Gradient Border/Glow for Skill Categories (re-added the glow without the background fill) */
+        .skill-category-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #38bdf8, #9333ea);
+            z-index: -1;
+            border-radius: 1rem;
+            /* Match rounded-2xl */
+            filter: blur(2px);
+            opacity: 0.5;
+            /* Subtle glow */
+        }
+
+        .skill-category-container:hover {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Project Card Styling */
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* INDIVIDUAL SKILL CARD STYLING & ANIMATION / NOW USED FOR DEVZENO CARD TOO */
+        .skill-box-item {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .skill-box-item:hover {
+            transform: scale(1.02);
+            /* Adjusted scale for DevZeno card/larger items */
+            box-shadow: 0 10px 20px rgba(147, 51, 234, 0.5);
+            /* Purple shadow on hover */
+            background: linear-gradient(145deg, rgba(147, 51, 234, 0.2), rgba(56, 189, 248, 0.2));
+        }
+
+        /* Styling for the new About Me section (no background, only text) */
+        .about-me-container {
+            transition: none;
+        }
+
+        /* Added a class for the mobile menu links to allow for proper stacking */
+        .nav-link {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-white">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- COMPONENTS ---
+
+        const DevZenoSection = () => (
+            <div className="skill-box-item p-6 sm:p-8 rounded-2xl shadow-2xl mt-8 sm:mt-10 mb-8 max-w-4xl mx-auto text-center transform hover:rotate-0">
+                <img
+                    // Assuming img/dz.png is the correct path relative to your public directory
+                    src="img/dz.png"
+                    alt="DevZeno Logo"
+                    className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 rounded-full border-2 border-teal-400 shadow-md"
+                />
+
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-purple-400 mb-2">
+                    DevZeno - Software House
+                </h3>
+                <h4 className="text-lg sm:text-xl font-semibold text-gray-300 mb-4 sm:mb-6">Founder & Lead Developer</h4>
+
+                <p className="text-base sm:text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                    Founder and Lead Developer at **DevZeno**, a software house dedicated to providing comprehensive IT services & solutions, including bespoke web, mobile, and backend development.
+                </p>
+
+                {/* Additional Company Information - Adjusted spacing and size for mobile */}
+                <div className="flex flex-wrap justify-center gap-3 sm:gap-4 text-sm sm:text-md text-gray-300 mt-6 mb-6 sm:mb-8">
+                    <span className="font-semibold bg-gray-800 bg-opacity-50 px-3 py-1 sm:px-4 sm:py-2 rounded-lg text-teal-300 border border-teal-500/50 shadow-md">
+                        <span className="text-teal-400 mr-2">📅</span>Established: 2024
+                    </span>
+                    <span className="font-semibold bg-gray-800 bg-opacity-50 px-3 py-1 sm:px-4 sm:py-2 rounded-lg text-purple-300 border border-purple-500/50 shadow-md">
+                        <span className="text-purple-400 mr-2">💼</span>Role: Founder & CEO
+                    </span>
+                    <span className="font-semibold bg-gray-800 bg-opacity-50 px-3 py-1 sm:px-4 sm:py-2 rounded-lg text-teal-300 border border-teal-500/50 shadow-md">
+                        <span className="text-teal-400 mr-2">👥</span>Team Size: 5+
+                    </span>
+                </div>
+
+
+                <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 mt-5 text-base sm:text-lg">
+                    <a
+                        href="https://www.linkedin.com/company/devzeno"
+                        target="_blank"
+                        className="text-purple-300 hover:text-teal-300 transition-colors font-medium flex items-center justify-center"
+                    >
+                        {/* LinkedIn Icon */}
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4.98 3.5c0 1.381-1.11 2.5-2.5 2.5a2.5 2.5 0 012.5-2.5zm11.5 20h-3V15.7c0-1.74-.62-2.93-2.18-2.93-1.18 0-1.87.8-2.18 1.57-.11.27-.14.65-.14 1.03v7.66h-3V11h3v1.86c.39-.77 1.4-1.87 3.38-1.87 2.45 0 4.2 1.6 4.2 5.03v7.94zM7.5 11h-3V23.5h3z" />
+                        </svg>
+                        DevZeno LinkedIn
+                    </a>
+                    <a
+                        href="http://www.devzeno.com"
+                        target="_blank"
+                        className="text-teal-300 hover:text-purple-300 transition-colors font-medium flex items-center justify-center"
+                    >
+                        {/* Website Icon */}
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                        DevZeno Website
+                    </a>
+                </div>
+            </div>
+        );
+
+
+        // Reusable Project Card Component with styling
+        const ProjectCard = ({ title, description, tech }) => (
+            <div className="relative project-card p-5 sm:p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1 sm:hover:-translate-y-2 hover:rotate-1">
+                <div className="absolute inset-0 bg-gradient-to-br from-teal-500 to-purple-600 opacity-20 rounded-2xl"></div>
+                <h3 className="text-xl sm:text-2xl font-bold text-teal-300 relative z-10">{title}</h3>
+                <p className="mt-3 text-sm sm:text-base text-gray-200 relative z-10">{description}</p>
+                <div className="mt-4 relative z-10">
+                    <h4 className="text-xs sm:text-sm font-medium text-teal-200">Technologies:</h4>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                        {tech.map((item, index) => (
+                            <span key={index} className="bg-gradient-to-r from-teal-400 to-purple-400 text-white text-xs font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-md">
+                                {item}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        );
+
+        // Reusable Skill Box Component with hover animation
+        const SkillBox = ({ name, iconUrl }) => (
+            <div className="skill-box-item p-3 rounded-xl flex flex-col items-center justify-center text-center shadow-lg cursor-pointer h-full">
+                {iconUrl ? (
+                    <img src={iconUrl} alt={name} className="w-8 h-8 sm:w-10 sm:h-10 mb-1 sm:mb-2" />
+                ) : (
+                    // Fallback icon for missing image path
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 mb-1 sm:mb-2 flex items-center justify-center text-lg sm:text-xl font-bold text-teal-400 border border-teal-400 rounded-full">?</div>
+                )}
+                <span className="text-gray-200 font-medium text-xs sm:text-sm mt-1">{name}</span>
+            </div>
+        );
+
+
+        // --- MAIN APPLICATION ---
+
+        const App = () => {
+            const [activeSection, setActiveSection] = useState('home');
+            const [isMenuOpen, setIsMenuOpen] = useState(false); // New state for mobile menu
+            // Initial state matches the structure expected from the API
+            const [portfolioData, setPortfolioData] = useState({
+                about: { experience: '', name: '', title: '', university: '', semester: 0, email: '', linkedin: '', github: '' },
+                skills: [],
+                projects: []
+            });
+            const [typedText, setTypedText] = useState('');
+            const [loading, setLoading] = useState(true);
+            const [error, setError] = useState(null);
+
+
+            // 1. Data Fetching
+            useEffect(() => {
+                const fetchPortfolioData = async () => {
+                    try {
+                        // *** Fetching from your local Express API endpoint ***
+                        const response = await fetch('/api/portfolio');
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const data = await response.json();
+                        setPortfolioData(data);
+                        setError(null);
+                    } catch (err) {
+                        console.error("Failed to fetch portfolio data from API:", err);
+                        setError("Failed to connect to the backend API. Please ensure your Express server is running on http://localhost:3000.");
+                    } finally {
+                        setLoading(false);
+                    }
+                };
+
+                fetchPortfolioData();
+            }, []);
+
+            // 2. Typing Animation
+            const fullText = portfolioData.about.title || "Full-Stack & Mobile Developer";
+            useEffect(() => {
+                let index = 0;
+                if (!loading && !error && fullText) {
+                    const typingInterval = setInterval(() => {
+                        if (index < fullText.length) {
+                            setTypedText(fullText.slice(0, index + 1));
+                            index++;
+                        } else {
+                            clearInterval(typingInterval);
+                        }
+                    }, 100);
+                    return () => clearInterval(typingInterval);
+                }
+            }, [loading, error, fullText]);
+
+
+            // Function to handle link clicks (closing menu on mobile)
+            const handleNavClick = (section) => {
+                setActiveSection(section);
+                setIsMenuOpen(false); // Close menu on click
+            }
+
+
+            if (loading) {
+                return (
+                    <div className="min-h-screen flex items-center justify-center bg-[#1a1a2e]">
+                        <div className="animate-spin rounded-full h-16 w-16 sm:h-32 sm:w-32 border-t-2 border-b-2 border-teal-400"></div>
+                        <p className="ml-4 text-base sm:text-xl text-teal-300">Loading portfolio data from API...</p>
+                    </div>
+                );
+            }
+
+            if (error) {
+                return (
+                    <div className="min-h-screen flex flex-col items-center justify-center bg-[#1a1a2e] p-4 sm:p-8 text-center">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-red-500 mb-4">Connection Error</h2>
+                        <p className="text-base sm:text-xl text-gray-300 max-w-lg">{error}</p>
+                        <p className="mt-4 text-sm sm:text-base text-gray-400">Please make sure `server.js` is running via `node server.js` and successfully connected to MongoDB.</p>
+                    </div>
+                );
+            }
+
+            const { about, skills, projects } = portfolioData;
+
+            // --- RENDER FUNCTION ---
+            return (
+                <div className="min-h-screen relative">
+                    {/* Animated Background Graphics (omitted for brevity) */}
+                    <div className="background-graphics">
+                        {/* Particles and Waves here */}
+                    </div>
+
+                    {/* Navbar - RESPONSIVE CHANGES HERE */}
+                    <nav className="bg-opacity-80 bg-gray-900 backdrop-blur-md text-white p-4 sticky top-0 z-20 shadow-lg">
+                        <div className="container mx-auto flex justify-between items-center flex-wrap">
+                            <h1 className="text-2xl sm:text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-purple-400">
+                                {about.name}
+                            </h1>
+
+                            {/* Mobile Menu Button */}
+                            <button
+                                className="sm:hidden text-white focus:outline-none"
+                                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            >
+                                {/* Hamburger Icon */}
+                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+                                </svg>
+                            </button>
+
+                            {/* Desktop Menu & Mobile Collapsible Menu */}
+                            <div className={`${isMenuOpen ? 'block' : 'hidden'} w-full sm:block sm:w-auto mt-4 sm:mt-0`}>
+                                <div className="flex flex-col sm:flex-row sm:space-x-6 space-y-2 sm:space-y-0 text-center">
+                                    <button onClick={() => handleNavClick('home')} className={`nav-link transition-colors duration-200 text-base sm:text-lg font-medium ${activeSection === 'home' ? 'text-teal-300 border-b-2 border-teal-300' : 'hover:text-teal-300'}`}>Home</button>
+                                    <button onClick={() => handleNavClick('projects')} className={`nav-link transition-colors duration-200 text-base sm:text-lg font-medium ${activeSection === 'projects' ? 'text-teal-300 border-b-2 border-teal-300' : 'hover:text-teal-300'}`}>Projects</button>
+                                    <button onClick={() => handleNavClick('about')} className={`nav-link transition-colors duration-200 text-base sm:text-lg font-medium ${activeSection === 'about' ? 'text-teal-300 border-b-2 border-teal-300' : 'hover:text-teal-300'}`}>About</button>
+                                    <button onClick={() => handleNavClick('contact')} className={`nav-link transition-colors duration-200 text-base sm:text-lg font-medium ${activeSection === 'contact' ? 'text-teal-300 border-b-2 border-teal-300' : 'hover:text-teal-300'}`}>Contact</button>
+                                    <a
+                                        href="/api/download-cv"
+                                        target="_blank"
+                                        className="nav-link bg-gradient-to-r from-teal-500 to-purple-500 text-white px-4 py-2 rounded-full font-semibold hover:opacity-90 transition-opacity duration-200 shadow-lg sm:ml-4 whitespace-nowrap"
+                                    >
+                                        Download CV
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Main Content */}
+                    <main className="container mx-auto p-4 sm:p-6 min-h-[calc(100vh-140px)]">
+                        {/* --- HOME SECTION --- */}
+                        {activeSection === 'home' && (
+                            <section className="text-center py-16 sm:py-24 relative animate-fade-in">
+                                <h1 className="text-lg sm:text-xl font-medium text-teal-300 mb-2">Hello, I'm</h1>
+                                <h2 className="text-5xl sm:text-7xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-purple-400 mb-4 sm:mb-6">
+                                    {about.name}
+                                </h2>
+                                <h3 className="text-2xl sm:text-4xl font-semibold text-gray-100 typing-text">
+                                    {typedText}
+                                </h3>
+                                <p className="mt-6 sm:mt-8 text-base sm:text-xl text-gray-300 max-w-4xl mx-auto px-4">
+                                    {about.experience.split('. ').slice(0, 1).join('. ') + '.'}
+                                </p>
+                                <a href="#projects" onClick={() => handleNavClick('projects')} className="mt-8 sm:mt-10 inline-block bg-gradient-to-r from-teal-500 to-purple-500 text-white text-base sm:text-lg font-semibold px-6 sm:px-8 py-2 sm:py-3 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                                    View Projects
+                                </a>
+                            </section>
+                        )}
+
+                        {/* --- PROJECTS SECTION - RESPONSIVE CHANGES HERE --- */}
+                        {activeSection === 'projects' && (
+                            <section className="py-10 sm:py-16 animate-fade-in">
+                                <h2 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400 text-center mb-8 sm:mb-12">My Projects</h2>
+                                {/* Grid: 1 column on small, 2 on medium, 3 on large */}
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8">
+                                    {projects.length > 0 ? (
+                                        projects.map((project, index) => (
+                                            <ProjectCard key={index} {...project} />
+                                        ))
+                                    ) : (
+                                        <p className="text-center text-gray-400 col-span-full">No projects found.</p>
+                                    )}
+                                </div>
+                            </section>
+                        )}
+
+                        {/* --- ABOUT & SKILLS SECTION - RESPONSIVE CHANGES HERE --- */}
+                        {activeSection === 'about' && (
+                            <section className="py-10 sm:py-16 animate-fade-in">
+                                {/* 1. About Me Card */}
+                                <div className="about-me-container p-4 sm:p-8 rounded-2xl shadow-none mb-8 sm:mb-12 text-center">
+                                    <h2 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400 mb-4 sm:mb-6">Who I Am</h2>
+                                    <div className="max-w-4xl mx-auto">
+                                        <img src="img/profile-picture.png" alt="Profile Picture" className="w-24 h-24 sm:w-32 sm:h-32 rounded-full mb-4 sm:mb-6 mx-auto border-4 border-teal-400 shadow-lg" />
+                                        <h3 className="text-2xl sm:text-3xl font-bold text-teal-300 mb-2">{about.name}</h3>
+                                        <h4 className="text-lg sm:text-xl font-semibold text-purple-300 mb-4">{about.title}</h4>
+                                        <p className="text-base sm:text-lg text-gray-200 mt-4 mb-6 leading-relaxed px-2">
+                                            {about.experience}
+                                        </p>
+
+                                        {/* University and Semester Aligned and Styled */}
+                                        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 text-sm sm:text-lg text-gray-300">
+                                            <span className="font-semibold bg-gray-800 bg-opacity-50 px-3 py-1 sm:px-4 sm:py-2 rounded-lg text-purple-300 border border-purple-500/50 shadow-md">
+                                                <span className="text-purple-400 mr-2">🎓</span>{about.university}
+                                            </span>
+                                            <span className="font-semibold bg-gray-800 bg-opacity-50 px-3 py-1 sm:px-4 sm:py-2 rounded-lg text-teal-300 border border-teal-500/50 shadow-md">
+                                                <span className="text-teal-400 mr-2">📅</span>Semester: {about.semester}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* --- NEW: DEVZENO COMPANY SECTION --- */}
+                                <DevZenoSection />
+                                {/* --------------------------------------------- */}
+
+
+                                {/* 2. Skills Section - Grid Layout */}
+                                <h2 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400 text-center mb-8 sm:mb-10 mt-12 sm:mt-16">My Technical Expertise</h2>
+
+                                <div className="space-y-8 sm:space-y-12">
+                                    {skills.length > 0 ? (
+                                        skills.map((skillCategory, index) => (
+                                            <div key={index} className="skill-category-container shadow-xl">
+                                                <h3 className="text-2xl sm:text-3xl font-bold text-purple-300 mb-4 sm:mb-6 border-b border-gray-700 pb-3">
+                                                    {skillCategory.category}
+                                                </h3>
+
+                                                {/* UPDATED GRID CLASS: 
+                                                    grid-cols-2 on small screens, and grid-cols-3 on medium (md) and large (lg) screens 
+                                                    to ensure three cards in a row as requested.
+                                                */}
+                                                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6">
+                                                    {skillCategory.items.map((skill, i) => (
+                                                        <SkillBox key={i} name={skill.name} iconUrl={skill.iconUrl} />
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        ))
+                                    ) : (
+                                        <p className="text-center text-gray-400">No skills found.</p>
+                                    )}
+                                </div>
+                            </section>
+                        )}
+
+                        {activeSection === 'contact' && (
+                            <section className="py-16 skill-box-item p-8 rounded-2xl shadow-xl max-w-3xl mx-auto">
+                                <h2 className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-purple-400 text-center">
+                                    Contact DevZeno
+                                </h2>
+
+                                <form
+                                    className="mt-8 space-y-5"
+                                    onSubmit={async (e) => {
+                                        e.preventDefault();
+                                        const formData = new FormData(e.target);
+
+                                        const res = await fetch('/api/contact', {
+                                            method: 'POST',
+                                            body: formData
+                                        });
+
+                                        if (res.ok) alert('Message sent successfully!');
+                                        else alert('Failed to send message');
+                                    }}
+                                >
+                                    <input
+                                        name="email"
+                                        type="email"
+                                        required
+                                        placeholder="Your Email"
+                                        className="w-full p-3 rounded-lg bg-gray-900 border border-teal-500 text-white"
+                                    />
+
+                                    <textarea
+                                        name="message"
+                                        required
+                                        rows="5"
+                                        placeholder="Your Message"
+                                        className="w-full p-3 rounded-lg bg-gray-900 border border-purple-500 text-white"
+                                    />
+
+                                    <input
+                                        name="document"
+                                        type="file"
+                                        className="w-full text-gray-300"
+                                    />
+
+                                    <button
+                                        type="submit"
+                                        className="w-full bg-gradient-to-r from-teal-500 to-purple-500 py-3 rounded-full font-bold hover:scale-105 transition"
+                                    >
+                                        Send Message
+                                    </button>
+                                </form>
+                            </section>
+                        )}
+
+                    </main>
+
+                    {/* Footer */}
+                    <footer className="bg-opacity-80 bg-gray-900 backdrop-blur-md text-white p-4 text-center mt-auto">
+                        <p className="text-sm sm:text-lg">© 2025 {about.name}. All rights reserved.</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+
+</html>

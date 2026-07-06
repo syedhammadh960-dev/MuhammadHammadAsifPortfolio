@@ -1,0 +1,234 @@
+{
+    "about": {
+        "name": "Muhammad Hammad Asif",
+        "title": "Full-Stack & Mobile Developer",
+        "university": "Qarshi University",
+        "semester": 5,
+        "experience": "Currently pursuing 5th semester in Computer Science at Qarshi University, building a strong foundation in software development. Gained one year of practical experience at Arktech Solution Software House, contributing to various projects utilizing languages such as Java, C#, C++, Kotlin, and JavaScript (including mobile and web applications).",
+        "email": "syedhammadh960@gmail.com",
+        "linkedin": "https://linkedin.com/in/syedhammad",
+        "github": "https://github.com/syedhammadh960"
+    },
+    "skills": [
+        {
+            "category": "Programming Languages",
+            "items": [
+                {
+                    "name": "Java",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                },
+                {
+                    "name": "C#",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg"
+                },
+                {
+                    "name": "C++",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg"
+                },
+                {
+                    "name": "Kotlin",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg"
+                },
+                {
+                    "name": "JavaScript",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                }
+            ]
+        },
+        {
+            "category": "Frameworks",
+            "items": [
+                {
+                    "name": ".NET MAUI",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dot-net/dot-net-plain.svg"
+                },
+                {
+                    "name": "Android",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg"
+                },
+                {
+                    "name": "jQuery",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jquery/jquery-plain.svg"
+                },
+                {
+                    "name": "React",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                },
+                {
+                    "name": "MERN Stack",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                }
+            ]
+        },
+        {
+            "category": "Databases",
+            "items": [
+                {
+                    "name": "SQL",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg"
+                },
+                {
+                    "name": "SQL Plus",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg"
+                },
+                {
+                    "name": "SQLite",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg"
+                },
+                {
+                    "name": "Firebase RTDB",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg"
+                },
+                {
+                    "name": "MongoDB Atlas",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                },
+                {
+                    "name": "SQL Developer",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg"
+                }
+            ]
+        },
+        {
+            "category": "Additional Skills",
+            "items": [
+                {
+                    "name": "HTML",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                },
+                {
+                    "name": "CSS",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                },
+                {
+                    "name": "Web Development",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+                },
+                {
+                    "name": "Game Development",
+                    "iconUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unity/unity-original.svg"
+                }
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "title": "MASC Calculator",
+            "description": "A console-based scientific calculator built in Java, featuring CGPA calculations and transcript generation for university result management.",
+            "tech": [
+                "Java",
+                "Console Application",
+                "OOP"
+            ]
+        },
+        {
+            "title": "Student Attendance Management System",
+            "description": "A UI-based Java application with admin, student, and faculty panels, designed using OOP principles for efficient attendance tracking.",
+            "tech": [
+                "Java",
+                "Swing",
+                "OOP",
+                "UI"
+            ]
+        },
+        {
+            "title": "Library Management System",
+            "description": "A C# UI-based application leveraging OOP concepts for managing library operations with robust functionalities.",
+            "tech": [
+                "C#",
+                ".NET",
+                "OOP",
+                "UI"
+            ]
+        },
+        {
+            "title": "Socket-Based Calculator",
+            "description": "A UI-based calculator developed in Java using socket programming for real-time computation and communication.",
+            "tech": [
+                "Java",
+                "Socket Programming",
+                "UI"
+            ]
+        },
+        {
+            "title": "FoodieO Recipe App",
+            "description": "A .NET MAUI app with API integration for fetching trending recipes, supporting real-time searches and meal planning.",
+            "tech": [
+                ".NET MAUI",
+                "API",
+                "C#",
+                "Mobile"
+            ]
+        },
+        {
+            "title": "Animals App",
+            "description": "A .NET MAUI app with comprehensive functionalities and API integration for animal-related information and features.",
+            "tech": [
+                ".NET MAUI",
+                "API",
+                "C#",
+                "Mobile"
+            ]
+        },
+        {
+            "title": "Gift Delivery App",
+            "description": "A hybrid app using jQuery and JavaScript with MongoDB Atlas for storage, enabling seamless gift delivery operations.",
+            "tech": [
+                "jQuery",
+                "JavaScript",
+                "MongoDB Atlas",
+                "Hybrid"
+            ]
+        },
+        {
+            "title": "IT Manager (Web App)",
+            "description": "A Maven-based Java web application for file transfer and editing among clients connected to a server.",
+            "tech": [
+                "Java",
+                "Maven",
+                "Web",
+                "File Transfer"
+            ]
+        },
+        {
+            "title": "Ruhaniyat App (Commercial)",
+            "description": "A commercial Android app for religious content, featuring naat playback, historical moments, and Firebase-powered Surah and Hadith.",
+            "tech": [
+                "Android",
+                "Kotlin",
+                "Firebase",
+                "API"
+            ]
+        },
+        {
+            "title": "Plant Assistant App",
+            "description": "An Android app with SQLite and Firebase storage, featuring plant care reminders and API-driven trending plant details.",
+            "tech": [
+                "Android",
+                "Kotlin",
+                "SQLite",
+                "Firebase",
+                "API"
+            ]
+        },
+        {
+            "title": "Macro Assistant App",
+            "description": "A fitness app for Android with API integration for nutrient tracking, real-time search, and reminders.",
+            "tech": [
+                "Android",
+                "Kotlin",
+                "Firebase",
+                "API"
+            ]
+        },
+        {
+            "title": ".NET Food Website",
+            "description": "A web application built with .NET, offering food-related functionalities and a user-friendly interface.",
+            "tech": [
+                ".NET",
+                "C#",
+                "Web"
+            ]
+        }
+    ]
+}
